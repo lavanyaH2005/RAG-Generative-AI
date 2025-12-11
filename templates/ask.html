@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat</title>
+
+    <style>
+        body { font-family:Arial; background:#e5ddd5; padding:0; margin:0; }
+        .chat-container {
+            max-width:600px; margin:auto; background:white; height:90vh;
+            display:flex; flex-direction:column; border-radius:10px;
+            margin-top:20px; overflow:hidden;
+        }
+
+        .messages {
+            flex:1; padding:15px; overflow-y:auto; background:#fafafa;
+        }
+
+        .bubble {
+            padding:12px 15px; margin:10px 0; border-radius:10px;
+            max-width:75%; font-size:15px;
+        }
+        .user { background:#d1e7ff; margin-left:auto; }
+        .bot { background:#e2e2e2; margin-right:auto; }
+
+        .input-area {
+            padding:10px; display:flex; gap:10px;
+            border-top:1px solid #ddd; background:white;
+        }
+
+        input {
+            flex:1; padding:12px; border-radius:8px;
+            border:1px solid #ccc; font-size:16px;
+        }
+
+        button {
+            padding:12px 20px; background:#2563eb; color:white;
+            border:none; border-radius:8px; cursor:pointer;
+        }
+
+        .back {
+            text-decoration:none; position:absolute; top:20px; left:20px;
+            background:#2563eb; color:white; padding:8px 12px;
+            border-radius:6px;
+        }
+    </style>
+</head>
+<body>
+
+<a class="back" href="/">← Back Home</a>
+
+<div class="chat-container">
+
+    <div class="messages" id="chatBox">
+        {% for m in chat %}
+            <div class="bubble user">{{ m.q }}</div>
+            <div class="bubble bot">{{ m.a }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="input-area">
+        <input id="question" placeholder="Ask your question..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+function sendMessage() {
+    let q = document.getElementById("question").value;
+    if (!q.trim()) return;
+
+    document.getElementById("question").value = "";  // clear input
+
+    fetch("/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: q })
+    })
+    .then(res => res.json())
+    .then(data => {
+        let box = document.getElementById("chatBox");
+
+        box.innerHTML += `
+            <div class='bubble user'>${q}</div>
+            <div class='bubble bot'>${data.answer}</div>
+        `;
+
+        box.scrollTop = box.scrollHeight;
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+flask
+werkzeug
+PyPDF2
+requests
+langchain-text-splitters
+langchain-core
+langchain-community
+sentence-transformers
+faiss-cpu
+python-dotenv
+

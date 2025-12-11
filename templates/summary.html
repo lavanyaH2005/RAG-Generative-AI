@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Summary</title>
+    <style>
+        body { font-family: Arial; background:#f3f4f6; padding:40px; }
+        .box { max-width:700px; padding:25px; margin:auto; background:white; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.1); }
+        h2 { text-align:center; color:#2563eb; }
+        pre { white-space:pre-wrap; font-size:16px; }
+        .btn {
+            display:block; margin-top:20px; text-align:center;
+            padding:12px; background:#2563eb; color:white; border-radius:8px;
+            text-decoration:none; font-weight:bold;
+        }
+        .btn:hover { background:#1e40af; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Document Summary</h2>
+
+    <pre>{{ summary }}</pre>
+
+    <a class="btn" href="/ask">Continue to Q&A →</a>
+</div>
+
+</body>
+</html>
